@@ -1,0 +1,932 @@
+{
+  "name": "us-electricity-generation-by-source",
+  "title": "US Electricity Generation by Source, Monthly",
+  "description": "Wind and solar made more US electricity than coal in 2024 and again in 2025: 762 billion kilowatt-hours against 735 billion. Generation by source, from coal to rooftop solar, monthly since 1973 and yearly since 1949.",
+  "keywords": [
+    "US electricity generation",
+    "electricity by source",
+    "coal power",
+    "solar power",
+    "wind power",
+    "energy mix",
+    "natural gas electricity",
+    "EIA"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration: Monthly Energy Review, tables 7.2a and 10.6",
+      "path": "https://www.eia.gov/totalenergy/data/browser/?tbl=T07.02A"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 190,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": [
+            "month"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "annual": {
+          "key": [
+            "year"
+          ],
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "US electricity generation by source and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "year",
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "coal",
+            "type": "number",
+            "description": "Coal, billion kilowatt-hours."
+          },
+          {
+            "name": "natural_gas",
+            "type": "number",
+            "description": "Natural gas, billion kilowatt-hours."
+          },
+          {
+            "name": "petroleum",
+            "type": "number",
+            "description": "Oil products, billion kilowatt-hours."
+          },
+          {
+            "name": "other_fossil_gases",
+            "type": "number",
+            "description": "Other gases made from fossil fuels, billion kilowatt-hours."
+          },
+          {
+            "name": "nuclear",
+            "type": "number",
+            "description": "Nuclear, billion kilowatt-hours."
+          },
+          {
+            "name": "hydro",
+            "type": "number",
+            "description": "Hydroelectric dams, billion kilowatt-hours."
+          },
+          {
+            "name": "wind",
+            "type": "number",
+            "description": "Wind, billion kilowatt-hours."
+          },
+          {
+            "name": "solar",
+            "type": "number",
+            "description": "Solar farms and other solar plants of at least 1 megawatt. Rooftop solar is in small_scale_solar, billion kilowatt-hours."
+          },
+          {
+            "name": "geothermal",
+            "type": "number",
+            "description": "Geothermal (heat from the ground), billion kilowatt-hours."
+          },
+          {
+            "name": "wood",
+            "type": "number",
+            "description": "Wood and waste from paper mills and the like, billion kilowatt-hours."
+          },
+          {
+            "name": "waste",
+            "type": "number",
+            "description": "Municipal waste, landfill gas and similar, billion kilowatt-hours."
+          },
+          {
+            "name": "pumped_storage",
+            "type": "number",
+            "description": "Pumped storage, which uses more power than it returns, so it is negative, billion kilowatt-hours."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "All sources, with a few not listed here. Does not include small_scale_solar, billion kilowatt-hours."
+          },
+          {
+            "name": "small_scale_solar",
+            "type": "number",
+            "description": "Rooftop and other solar panels under 1 megawatt, estimated by the EIA. Not part of the total, billion kilowatt-hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "US electricity generation by source and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "month",
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "coal",
+            "type": "number",
+            "description": "Coal, billion kilowatt-hours."
+          },
+          {
+            "name": "natural_gas",
+            "type": "number",
+            "description": "Natural gas, billion kilowatt-hours."
+          },
+          {
+            "name": "petroleum",
+            "type": "number",
+            "description": "Oil products, billion kilowatt-hours."
+          },
+          {
+            "name": "other_fossil_gases",
+            "type": "number",
+            "description": "Other gases made from fossil fuels, billion kilowatt-hours."
+          },
+          {
+            "name": "nuclear",
+            "type": "number",
+            "description": "Nuclear, billion kilowatt-hours."
+          },
+          {
+            "name": "hydro",
+            "type": "number",
+            "description": "Hydroelectric dams, billion kilowatt-hours."
+          },
+          {
+            "name": "wind",
+            "type": "number",
+            "description": "Wind, billion kilowatt-hours."
+          },
+          {
+            "name": "solar",
+            "type": "number",
+            "description": "Solar farms and other solar plants of at least 1 megawatt. Rooftop solar is in small_scale_solar, billion kilowatt-hours."
+          },
+          {
+            "name": "geothermal",
+            "type": "number",
+            "description": "Geothermal (heat from the ground), billion kilowatt-hours."
+          },
+          {
+            "name": "wood",
+            "type": "number",
+            "description": "Wood and waste from paper mills and the like, billion kilowatt-hours."
+          },
+          {
+            "name": "waste",
+            "type": "number",
+            "description": "Municipal waste, landfill gas and similar, billion kilowatt-hours."
+          },
+          {
+            "name": "pumped_storage",
+            "type": "number",
+            "description": "Pumped storage, which uses more power than it returns, so it is negative, billion kilowatt-hours."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "All sources, with a few not listed here. Does not include small_scale_solar, billion kilowatt-hours."
+          },
+          {
+            "name": "small_scale_solar",
+            "type": "number",
+            "description": "Rooftop and other solar panels under 1 megawatt, estimated by the EIA. Not part of the total, billion kilowatt-hours."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "sources",
+      "title": "Wind and solar made more US electricity than coal in 2024, and again in 2025",
+      "description": "Billion kilowatt-hours a year, 1990 to 2025. Rooftop solar is not counted here; it would add 93 billion in 2025.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1990"
+          },
+          {
+            "calculate": "toNumber(datum.wind) + toNumber(datum.solar)",
+            "as": "ws"
+          },
+          {
+            "calculate": "toNumber(datum.coal)",
+            "as": "co"
+          },
+          {
+            "calculate": "toNumber(datum.natural_gas)",
+            "as": "ng"
+          },
+          {
+            "calculate": "toNumber(datum.total)",
+            "as": "to"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ng",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "ng",
+                  "type": "quantitative",
+                  "title": "Natural gas, billion kWh",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "co",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "co",
+                  "type": "quantitative",
+                  "title": "Coal, billion kWh",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ws",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "ws",
+                  "type": "quantitative",
+                  "title": "Wind and solar, billion kWh",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2000"
+              },
+              {
+                "calculate": "'Coal'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -14
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "co",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2004"
+              },
+              {
+                "calculate": "'Natural gas'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 6,
+              "dy": 24
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ng",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2013"
+              },
+              {
+                "calculate": "'Wind and solar'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": 26
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ws",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "format(datum.ng,',.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ng",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "format(datum.co,',.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5,
+              "dy": 9
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "co",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "format(datum.ws,',.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5,
+              "dy": -8
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ws",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "total",
+      "title": "US electricity output barely grew from 2007 to 2021. In 2025 it was the highest on record",
+      "description": "All sources, billion kilowatt-hours a year, 1990 to 2025. The record goes back to 1949.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1990"
+          },
+          {
+            "calculate": "toNumber(datum.wind) + toNumber(datum.solar)",
+            "as": "ws"
+          },
+          {
+            "calculate": "toNumber(datum.coal)",
+            "as": "co"
+          },
+          {
+            "calculate": "toNumber(datum.natural_gas)",
+            "as": "ng"
+          },
+          {
+            "calculate": "toNumber(datum.total)",
+            "as": "to"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "to",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "to",
+                  "type": "quantitative",
+                  "title": "All sources, billion kWh",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2007"
+              },
+              {
+                "calculate": "'2007: '+format(datum.to,',.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -16
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "to",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "format(datum.to,',.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1990,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "to",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion kilowatt-hours a year",
+                  "format": ",d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
