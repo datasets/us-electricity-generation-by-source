@@ -47,7 +47,7 @@ def build(name, key, periods, label):
         v = {c: table.get((p, c)) for c in SERIES}
         assert all(v[c] is not None for c in ('coal', 'natural_gas', 'petroleum', 'hydro', 'total')), ('main source blank', p)
         parts = sum(x or 0 for c, x in v.items() if c not in ('total', 'small_scale_solar')); assert abs(parts - v['total']) < max(1, .006 * v['total']), ('sources do not add up', p, parts, v['total'])
-        out.append({key: label(p), **{c: '' if x is None else f'{x:.3f}' for c, x in v.items()}})
+        out.append({key: label(p), **{c: '' if x is None else f'{x:.3f}'.replace('-0.000', '0.000') for c, x in v.items()}})
     with open(ROOT / 'data' / f'{name}.csv', 'w', newline='') as h: w = csv.DictWriter(h, list(out[0]), lineterminator='\n'); w.writeheader(); w.writerows(out)
     print(name, len(out), 'rows to', out[-1][key]); return out
 months = sorted({p for p, c in table if p[4:] != '13' and c == 'coal'}); years = sorted({p for p, c in table if p[4:] == '13' and c == 'coal'})

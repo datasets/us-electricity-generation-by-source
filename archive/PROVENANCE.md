@@ -9,4 +9,4 @@ Retrieved 26 December 2026 with User-Agent `DataHub (+https://datahub.io)`. They
 
 Licence (https://www.eia.gov/about/copyrights_reuse.php): US government publications are in the public domain and not subject to copyright protection; the EIA asks to be credited with the date.
 
-Changes made: million kilowatt-hours turned into billion; one column per source; the small-scale solar total from table 10.6 put beside table 7.2a. "Not Available" is left blank. No figure altered.
+Changes made: million kilowatt-hours turned into billion, rounded to three decimals; one column per source; the small-scale solar total from table 10.6 put beside table 7.2a. "Not Available" is left blank.

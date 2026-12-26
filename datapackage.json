@@ -92,7 +92,7 @@
           {
             "name": "hydro",
             "type": "number",
-            "description": "Hydroelectric dams, billion kilowatt-hours."
+            "description": "Hydroelectric dams. Through 1989 it includes pumped storage, billion kilowatt-hours."
           },
           {
             "name": "wind",
@@ -117,12 +117,12 @@
           {
             "name": "waste",
             "type": "number",
-            "description": "Municipal waste, landfill gas and similar, billion kilowatt-hours."
+            "description": "Municipal waste, landfill gas and similar. From 2001 only the part from plants, food and paper, billion kilowatt-hours."
           },
           {
             "name": "pumped_storage",
             "type": "number",
-            "description": "Pumped storage, which uses more power than it returns, so it is negative, billion kilowatt-hours."
+            "description": "Pumped storage: power returned minus power used for pumping, so it is usually negative. Counted inside hydro through 1989, billion kilowatt-hours."
           },
           {
             "name": "total",
@@ -179,7 +179,7 @@
           {
             "name": "hydro",
             "type": "number",
-            "description": "Hydroelectric dams, billion kilowatt-hours."
+            "description": "Hydroelectric dams. Through 1989 it includes pumped storage, billion kilowatt-hours."
           },
           {
             "name": "wind",
@@ -204,12 +204,12 @@
           {
             "name": "waste",
             "type": "number",
-            "description": "Municipal waste, landfill gas and similar, billion kilowatt-hours."
+            "description": "Municipal waste, landfill gas and similar. From 2001 only the part from plants, food and paper, billion kilowatt-hours."
           },
           {
             "name": "pumped_storage",
             "type": "number",
-            "description": "Pumped storage, which uses more power than it returns, so it is negative, billion kilowatt-hours."
+            "description": "Pumped storage: power returned minus power used for pumping, so it is usually negative. Counted inside hydro through 1989, billion kilowatt-hours."
           },
           {
             "name": "total",
@@ -229,7 +229,7 @@
     {
       "name": "sources",
       "title": "Wind and solar made more US electricity than coal in 2024, and again in 2025",
-      "description": "Billion kilowatt-hours a year, 1990 to 2025. Rooftop solar is not counted here; it would add 93 billion in 2025.",
+      "description": "Billion kilowatt-hours a year, since 1990. Rooftop solar is not counted here; it would add 93 billion in 2025.",
       "resources": [
         "annual"
       ],
@@ -260,6 +260,15 @@
           {
             "calculate": "toNumber(datum.total)",
             "as": "to"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
           }
         ],
         "layer": [
@@ -535,7 +544,7 @@
               "fontWeight": 600,
               "color": "#111827",
               "align": "center",
-              "dx": 0,
+              "dx": -12,
               "dy": -14
             },
             "encoding": {
@@ -575,7 +584,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == 2025"
+                "filter": "datum.yr == datum.last"
               },
               {
                 "calculate": "format(datum.ng,',.0f')",
@@ -627,7 +636,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == 2025"
+                "filter": "datum.yr == datum.last"
               },
               {
                 "calculate": "format(datum.co,',.0f')",
@@ -680,7 +689,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == 2025"
+                "filter": "datum.yr == datum.last"
               },
               {
                 "calculate": "format(datum.ws,',.0f')",
@@ -735,8 +744,8 @@
     },
     {
       "name": "total",
-      "title": "US electricity output barely grew from 2007 to 2021. In 2025 it was the highest on record",
-      "description": "All sources, billion kilowatt-hours a year, 1990 to 2025. The record goes back to 1949.",
+      "title": "US electricity output was no higher in 2021 than in 2007. In 2025 it was the highest on record",
+      "description": "All sources, billion kilowatt-hours a year, since 1990. The record goes back to 1949.",
       "resources": [
         "annual"
       ],
@@ -767,6 +776,15 @@
           {
             "calculate": "toNumber(datum.total)",
             "as": "to"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
           }
         ],
         "layer": [
@@ -876,7 +894,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == 2025"
+                "filter": "datum.yr == datum.last"
               },
               {
                 "calculate": "format(datum.to,',.0f')",

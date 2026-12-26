@@ -4,7 +4,7 @@ url: https://datahub.io/core/us-electricity-generation-by-source
 image: chart.png
 alt: Line chart of US electricity by source, 1990 to 2025, billion kilowatt-hours a year. Coal falls from about 2,000 in 2007 to 735. Wind and solar rise from almost nothing to 762. Natural gas rises to 1,811. Source, US Energy Information Administration.
 utm_campaign: us_electricity_generation
-factcheck: independent agent, 26 December 2026
+factcheck: independent agent, 26 December 2026; all points fixed
 ---
 
 # Promotion pack: us-electricity-generation-by-source
