@@ -469,7 +469,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == 2004"
+                "filter": "datum.yr == 2010"
               },
               {
                 "calculate": "'Natural gas'",
@@ -482,8 +482,8 @@
               "fontWeight": 600,
               "color": "#6b7280",
               "align": "center",
-              "dx": 6,
-              "dy": 24
+              "dx": 8,
+              "dy": 42
             },
             "encoding": {
               "x": {
@@ -522,7 +522,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr == 2013"
+                "filter": "datum.yr == 2003"
               },
               {
                 "calculate": "'Wind and solar'",
@@ -536,7 +536,7 @@
               "color": "#111827",
               "align": "center",
               "dx": 0,
-              "dy": 26
+              "dy": -14
             },
             "encoding": {
               "x": {
