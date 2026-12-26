@@ -28,7 +28,7 @@
   "upkeep": {
     "mode": "living",
     "refresh": "monthly",
-    "maxLagDays": 190,
+    "maxLagDays": 330,
     "workflow": ".github/workflows/update.yml",
     "gate": {
       "resources": {

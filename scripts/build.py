@@ -57,4 +57,4 @@ m = build('monthly', 'month', months, lambda p: f'{p[:4]}-{p[4:]}-01'); y = buil
 for a in y:   # a year must equal its twelve months
     s = [float(r['total']) for r in m if r['month'][:4] == a['year']]
     if s: assert len(s) == 12 and abs(sum(s) - float(a['total'])) < 1, ('months do not make the year', a['year'])
-if live: assert (datetime.date.today() - datetime.date.fromisoformat(m[-1]['month'])).days <= 170, ('source has stopped', m[-1]['month'])
+if live: assert (datetime.date.today() - datetime.date.fromisoformat(m[-1]['month'])).days <= 330, ('source has stopped', m[-1]['month'])

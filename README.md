@@ -33,4 +33,4 @@ See also [US electricity prices](https://datahub.io/core/us-electricity-prices) 
 
 ## Upkeep
 
-Updated monthly: the EIA publishes in the last week of the month, with figures for three months earlier, and a job fetches and checks them. Figures quoted here and in the chart text are as of the December 2026 release.
+**No new months until spring 2027.** The EIA has [paused this publication](https://www.eia.gov/totalenergy/data/monthly/) while it modernises its systems. When it returns the dataset goes back to being updated monthly: a job looks for new figures and checks them. Figures quoted here and in the chart text are as of the December 2026 release.
